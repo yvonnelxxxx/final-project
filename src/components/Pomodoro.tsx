@@ -1,7 +1,6 @@
 import styled from "styled-components";
 import {useState, useRef, useEffect} from "react";
 
-
 const StyledStartButton = styled.button`
    color: #53ae5e;
    border: none;
@@ -20,8 +19,6 @@ const StyledStartButton = styled.button`
         color: white;
     }
 `;
-
-
 
 const StyledStopButton = styled.button`
    color: #d90f26;
@@ -42,6 +39,14 @@ const StyledStopButton = styled.button`
     }
 `;
 
+const StyledDiv = styled.div`
+    font-size: calc(2px + 8vw);
+`;
+
+const DivTimer = styled.div`
+    text-align: center;
+    font-size: calc(2px + 1.5vw);
+`;
 
 export default function Pomodoro(){
     const [timeLeft, settimeLeft] = useState(25 * 60); //initial time of 25 minutes in seconds
@@ -76,17 +81,17 @@ export default function Pomodoro(){
     }, []);
 
     return(
-        <>
+        <DivTimer>
             <h1>Pomodoro Timer</h1>
-            <div>
+            <StyledDiv>
                 <span>{String(Math.floor(timeLeft / 60))}</span>
                 <span>:</span>
                 <span>{String(timeLeft % 60).padStart(2, "0")}</span>
                 {/*.padStart add leading 0 so the format is better*/}
-            </div>
+            </StyledDiv>
             <StyledStartButton onClick = {startTimer}>Start</StyledStartButton>
             <StyledStopButton onClick={stopTimer}>Stop</StyledStopButton>
-        </>
+        </DivTimer>
     )
 }
 
