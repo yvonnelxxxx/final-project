@@ -74,7 +74,7 @@ const DivTimer = styled.div`
     text-align: center;
 `;
 
-export default function Pomodoro(){
+export default function Pomodoro(props: {changeImage: ()  => void; }){
     const [timeLeft, setTimeLeft] = useState(25 * 60); //initial time of 25 minutes in seconds
     const [mode, setMode] = useState("Work") //the state for when they switch between the 25 minutes and 5 minutes break
     const intervalRef = useRef(null);
@@ -135,6 +135,17 @@ export default function Pomodoro(){
     useEffect(() => {
         return () => {clearInterval(intervalRef.current)};
     }, []);
+
+// Daria's added section for image changing - cat changes when timer ends
+//main purpose: added so that cat changes automatically when timer reaches 0 to new image and user can start new session with new random cat
+//get change image from App.tsx (add const)
+//use useEffect hook to check status and when it reaches 0
+const changeImage = props.changeImage; useEffect(() => {
+    //make if statement loop for when timer == 0
+    if (timeLeft === 0) {  //if timer ended
+        changeImage(); //change image to next in api
+        }
+    }, [timeLeft, changeImage]); //rerun if changes occur
 
 
     return(
