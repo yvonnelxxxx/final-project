@@ -1,17 +1,32 @@
-export const THEMES = [
-    { label: "Cozy", query: "cozy desk warm lighting" },
-    { label: "Nature", query: "misty forest landscape" },
-    { label: "Rainy", query: "rainy window coffee shop" },
-    { label: "Minimal", query: "minimalist workspace aesthetic" },
-    { label: "Dark Academia", query: "dark academia library" },
-    { label: "Ocean", query: "calm ocean landscape" },
-];
+// BACKGROUND THEMES - Yvonne Liang
+import { THEMES } from "./themeOptions";
+import styled from "styled-components";
 
 interface Props {
     theme: string;
     onThemeChange: (query: string) => void;
 }
 
+const StyledButton = styled.button`
+    color: #191970;
+    border: none;
+    border-radius: 5px;
+    padding: 1%;
+    margin: 1%;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #191970;
+        color: white;
+    }
+
+    &:active {
+        background-color: black;
+        color: white;
+    }
+`
+
+//Allow users to select the themes
 export default function BackgroundThemes({
                                              theme,
                                              onThemeChange,
@@ -19,13 +34,13 @@ export default function BackgroundThemes({
     return (
         <div className="theme-list">
             {THEMES.map((item) => (
-                <button
+                <StyledButton
                     key={item.query}
                     className={theme === item.query ? "active" : ""}
                     onClick={() => onThemeChange(item.query)}
                 >
                     {item.label}
-                </button>
+                </StyledButton>
             ))}
         </div>
     );

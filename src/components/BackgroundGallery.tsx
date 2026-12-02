@@ -1,16 +1,22 @@
-
+// BACKGROUND GALLERY - Yvonne Liang
 import { useEffect, useState } from "react";
 import type { UnsplashPhoto, UnsplashSearchResponse } from "../../type";
 import { toPhoto } from "../../type";
-
-import BackgroundThemes, { THEMES } from "./BackgroundThemes";
+import styled from "styled-components";
+import BackgroundThemes from "./BackgroundThemes";
+import { THEMES } from "./themeOptions";
 import BackgroundGrid from "./BackgroundGrid";
 
 interface Props {
     selectedImage: UnsplashPhoto | null;
     onSelect: (photo: UnsplashPhoto) => void;
 }
-
+const StyledDiv = styled.div`
+    font-size: calc(2px + 1vw);
+    background-color: white;
+    border-radius: 5px;
+    padding: 1%;
+`
 export default function BackgroundGallery({
                                               selectedImage,
                                               onSelect,
@@ -38,9 +44,17 @@ export default function BackgroundGallery({
                     throw new Error("Failed to fetch backgrounds");
                 }
 
+                const contentType = response.headers.get("content-type") ?? "";
+
+                if (!contentType.includes("application/json")) {
+                    throw new Error(
+                        "Backgrounds are unavailable. Start the API server or configure the /api/backgrounds route."
+                    );
+                }
+
                 const data: UnsplashSearchResponse = await response.json();
 
-                setPhotos(data.results.map(toPhoto));
+                setPhotos(data.results.slice(0, 8).map(toPhoto));
             } catch (err) {
                 if (err instanceof Error && err.name !== "AbortError") {
                     setError(err.message);
@@ -51,29 +65,23 @@ export default function BackgroundGallery({
                 }
             }
         }
-
         fetchPhotos();
-
         return () => controller.abort();
     }, [theme]);
 
     return (
-        <section className="background-gallery">
-            <h2>Choose your atmosphere</h2>
-            <p>Find a background that helps you focus.</p>
-
+        <StyledDiv>
+            <h3>Atmosphere</h3>
+            <p>Choose a background that helps you focus.</p>
             {/* Theme selection */}
             <BackgroundThemes
                 theme={theme}
                 onThemeChange={setTheme}
             />
-
             {/* Loading state */}
             {loading && <p>Loading backgrounds...</p>}
-
             {/* Error state */}
             {error && <p className="error">{error}</p>}
-
             {/* Image gallery */}
             {!loading && !error && (
                 <>
@@ -88,6 +96,6 @@ export default function BackgroundGallery({
                     )}
                 </>
             )}
-        </section>
+        </StyledDiv>
     );
 }
