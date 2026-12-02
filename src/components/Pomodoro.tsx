@@ -41,6 +41,25 @@ const StyledStopButton = styled.button`
     }
 `;
 
+const StyledDarkBlue = styled.button`
+   color: #191970;
+   border: none;
+   border-radius: 5px;
+   padding: 1%;
+   margin: 1%;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #191970;
+        color: white;
+    }
+    
+    &:active {
+        background-color: black;
+        color: white;
+    }
+`;
+
 const StyledDiv = styled.div`
     font-size: calc(2px + 8vw);
 `;
@@ -116,6 +135,8 @@ export default function Pomodoro(){
     return(
         <DivTimer>
             <h1>Pomodoro Timer</h1>
+            <StyledDarkBlue onClick={() => changeMode("Work")}>Work (25 min)</StyledDarkBlue>
+            <StyledDarkBlue onClick={() => changeMode("Rest")}>Rest (5 min)</StyledDarkBlue>
             <StyledDiv>
                 <span>{String(Math.floor(timeLeft / 60))}</span>
                 <span>:</span>
