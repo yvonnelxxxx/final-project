@@ -7,7 +7,7 @@ const StyledStartButton = styled.button`
    color: #53ae5e;
    border: none;
    border-radius: 5px;
-   padding: 1%;
+   padding: 4%;
    margin: 1%;
     cursor: pointer; 
     
@@ -26,7 +26,7 @@ const StyledStopButton = styled.button`
    color: #d90f26;
    border: none;
    border-radius: 5px;
-   padding: 1%;
+   padding: 4%;
    margin: 1%;
     cursor: pointer;
 
@@ -45,8 +45,9 @@ const StyledDarkBlue = styled.button`
    color: #191970;
    border: none;
    border-radius: 5px;
-   padding: 1%;
+   padding: 4%;
    margin: 1%;
+    width: 40%; 
     cursor: pointer;
 
     &:hover {
@@ -61,12 +62,16 @@ const StyledDarkBlue = styled.button`
 `;
 
 const StyledDiv = styled.div`
-    font-size: calc(2px + 8vw);
+    font-size: calc(2px + 6vw);
 `;
 
 const DivTimer = styled.div`
+    position: absolute;
+    background-color: lightgrey; 
+    padding: 1%;
+    width: 20%; 
+    border-radius: 20px;
     text-align: center;
-    font-size: calc(2px + 1.5vw);
 `;
 
 export default function Pomodoro(){
