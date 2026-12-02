@@ -19,19 +19,40 @@ const GalleryContainer = styled.div`
     padding: 0 1.5rem;
 `;
 
+const AtmosphereButton = styled.button`
+    display: block;
+    margin: 1rem auto 0;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #191970;
+    color: white;
+    cursor: pointer;
+`;
+
 export default function Background() {
     const [selectedImage, setSelectedImage] = useState<UnsplashPhoto | null>(
         null
     );
+    const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
     return (
         <>
             <BackgroundLayer image={selectedImage?.image ?? null} aria-hidden="true" />
             <GalleryContainer>
-                <BackgroundGallery
-                    selectedImage={selectedImage}
-                    onSelect={setSelectedImage}
-                />
+                {isGalleryOpen ? (
+                    <BackgroundGallery
+                        selectedImage={selectedImage}
+                        onSelect={(photo) => {
+                            setSelectedImage(photo);
+                            setIsGalleryOpen(false);
+                        }}
+                    />
+                ) : (
+                    <AtmosphereButton onClick={() => setIsGalleryOpen(true)}>
+                        Atmosphere
+                    </AtmosphereButton>
+                )}
             </GalleryContainer>
         </>
     );

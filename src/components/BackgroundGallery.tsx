@@ -54,7 +54,7 @@ export default function BackgroundGallery({
 
                 const data: UnsplashSearchResponse = await response.json();
 
-                setPhotos(data.results.map(toPhoto));
+                setPhotos(data.results.slice(0, 8).map(toPhoto));
             } catch (err) {
                 if (err instanceof Error && err.name !== "AbortError") {
                     setError(err.message);

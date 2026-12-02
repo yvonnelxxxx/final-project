@@ -25,7 +25,7 @@ export default async function handler(
     try {
         //fetch for result
         const result = await fetch(
-            `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=4&orientation=landscape`,
+            `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`,
             { headers: { Authorization: `Client-ID ${key}` } }// API returns 6 background image result
         );
 
