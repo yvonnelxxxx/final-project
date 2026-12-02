@@ -1,3 +1,5 @@
+// BACKGROUND GRID - Yvonne Liang
+
 import type { UnsplashPhoto } from "../../type";
 
 interface Props {
@@ -6,6 +8,7 @@ interface Props {
     onSelect: (photo: UnsplashPhoto) => void;
 }
 
+//Display background images and allow users to select+display
 export default function BackgroundGrid({
                                            photos,
                                            selectedImage,
@@ -26,10 +29,6 @@ export default function BackgroundGrid({
                         alt={photo.description ?? "Pomodoro background"}
                         loading="lazy"
                     />
-
-                    {selectedImage?.id === photo.id && (
-                        <span className="selected-check">✓</span>
-                    )}
                 </button>
             ))}
         </div>
