@@ -1,3 +1,5 @@
+// POMODORO TIMER CODE - Hang Nguyen
+
 import styled from "styled-components";
 import {useState, useRef, useEffect} from "react";
 
@@ -49,36 +51,67 @@ const DivTimer = styled.div`
 `;
 
 export default function Pomodoro(){
-    const [timeLeft, settimeLeft] = useState(25 * 60); //initial time of 25 minutes in seconds
-    const intervalRef = useRef(null); // useRef to keep the state of the interval intact until it is cleared
+    const [timeLeft, setTimeLeft] = useState(25 * 60); //initial time of 25 minutes in seconds
+    const [mode, setMode] = useState("Work") //the state for when they switch between the 25 minutes and 5 minutes break
+    const intervalRef = useRef(null);
+    // useRef to keep the state of the interval intact until it is cleared; helps to store the value between renders
     // in plain js, the setInterval() function repeatedly calls a function at the specified time interval
 
+    // HOW THE STATE WORKS FOR THE TIMER ID:
+    // before clicking start, intervalRef.current is null
+    // after clicking start, intervalRef.current is assign a timer ID
+    // after clicking stop, intervalRef.current is null
+
+    //function to start the timer
     function startTimer(){
-        //this code below make sure the client doesn't click start multiple time and create a new interval each time
+        //the if condition code below make sure the client doesn't click start multiple time and create a new interval each time
         //preventing multiple timer to be created
         if(intervalRef.current != null){
             return;
         }
+
+        // the setInterval() function creates a timer and also assign an id with it
+        // everything inside the setInterval() is change based
         intervalRef.current = setInterval(() => {
-            settimeLeft((prevTimeLeft) => {
+            setTimeLeft((prevTimeLeft) => {
+
+                // referencing prevTimeLeft and not timeLeft to prevent react from using an outdated value; prevTimeLeft is the latest previous value
+                // so for example, if you called prevTimeLeft - 1 twice, it will substract it twice
+                // but if you do timeLeft - 1 twice, it uses the same value for timeLeft twice so it only substract it once
+
                 if(prevTimeLeft <= 1){ //<= 1 to ensure it stops at exactly 00:00
+
+                    // the code below runs once the timer hits 0
                     clearInterval(intervalRef.current)
                     intervalRef.current = null
                     return 0
                 }
-                return prevTimeLeft - 1});
-        }, 1000);
+                return prevTimeLeft - 1}); // setTimeLeft() will update the time and substract one second each time
+        }, 1000); // 1000 here is in millisecond, so it's actually every second
     }
 
     function stopTimer(){
-        clearInterval(intervalRef.current);
+        clearInterval(intervalRef.current); //stop the interval with the specific interval id stores in intervalRef
         intervalRef.current = null; //to preset it back so when we start the timer, the if condition is bypass
+    }
+
+    //switching between modes
+    function changeMode(newMode){
+        stopTimer();
+        setMode(newMode);
+        if (newMode === "Work"){
+            setTimeLeft(25*60)
+        }
+        else {
+            setTimeLeft(5*60)
+        }
     }
 
     //clearing the interval
     useEffect(() => {
-        return (clearInterval(intervalRef.current));
+        return () => {clearInterval(intervalRef.current)};
     }, []);
+
 
     return(
         <DivTimer>
