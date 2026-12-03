@@ -4,7 +4,7 @@ import type { UnsplashPhoto, UnsplashSearchResponse } from "../../type";
 import { toPhoto } from "../../type";
 import styled from "styled-components";
 import BackgroundThemes from "./BackgroundThemes";
-import { THEMES } from "./themeOptions";
+import { THEMES } from "./ThemeOptions";
 import BackgroundGrid from "./BackgroundGrid";
 
 interface Props {
@@ -12,8 +12,10 @@ interface Props {
     onSelect: (photo: UnsplashPhoto) => void;
 }
 const StyledDiv = styled.div`
+    font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
+    color: #525252;
     font-size: calc(2px + 1vw);
-    background-color: white;
+    background-color: #FDF5E6;
     border-radius: 5px;
     padding: 1%;
 `

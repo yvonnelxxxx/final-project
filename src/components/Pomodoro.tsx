@@ -9,6 +9,7 @@ const StyledStartButton = styled.button`
    border-radius: 5px;
    padding: 4%;
    margin: 1%;
+   font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
     cursor: pointer; 
     
     &:hover {
@@ -23,11 +24,12 @@ const StyledStartButton = styled.button`
 `;
 
 const StyledStopButton = styled.button`
-   color: #d90f26;
-   border: none;
-   border-radius: 5px;
-   padding: 4%;
-   margin: 1%;
+    color: #d90f26;
+    border: none;
+    border-radius: 5px;
+    padding: 4%;
+    margin: 1%;
+    font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
     cursor: pointer;
 
     &:hover {
@@ -42,11 +44,12 @@ const StyledStopButton = styled.button`
 `;
 
 const StyledDarkBlue = styled.button`
-   color: #191970;
-   border: none;
-   border-radius: 5px;
-   padding: 4%;
-   margin: 1%;
+    font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
+    color: #191970;
+    border: none;
+    border-radius: 5px;
+    padding: 4%;
+    margin: 1%;
     width: 40%; 
     cursor: pointer;
 
@@ -66,10 +69,11 @@ const StyledDiv = styled.div`
 `;
 
 const DivTimer = styled.div`
-    position: absolute;
-    background-color: lightgrey; 
-    padding: 1%;
-    width: 20%; 
+    font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
+    color: #A65D73;
+    background-color: #FDF5E6;
+    padding: 20px;
+    width: 320px;
     border-radius: 20px;
     text-align: center;
 `;

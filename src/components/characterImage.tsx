@@ -1,7 +1,7 @@
 //section for displaying and styling cat images - any animations are in here - Daria Iurova
 //imports
 import styled from 'styled-components';//for styling
-import type {Character} from "./characterType.ts"; //for use of images
+import type {Character} from "./CharacterType.ts"; //for use of images
 //styling section
 const StyledImage = styled.img`
     width: 150px; //original size of cat image is 150

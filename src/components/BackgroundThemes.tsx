@@ -1,5 +1,5 @@
 // BACKGROUND THEMES - Yvonne Liang
-import { THEMES } from "./themeOptions";
+import { THEMES } from "./ThemeOptions";
 import styled from "styled-components";
 
 interface Props {
@@ -8,7 +8,8 @@ interface Props {
 }
 
 const StyledButton = styled.button`
-    color: #191970;
+    font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
+    color: #A65D73;
     border: none;
     border-radius: 5px;
     padding: 1%;

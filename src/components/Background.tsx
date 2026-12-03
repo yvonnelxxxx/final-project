@@ -14,20 +14,29 @@ const BackgroundLayer = styled.div<{ image: string | null }>`
 `;
 
 const GalleryContainer = styled.div`
-    margin: 3rem auto 0;
     max-width: 960px;
-    padding: 0 1.5rem;
+
 `;
 
 const AtmosphereButton = styled.button`
+font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
+    color: #A65D73;
     display: block;
     margin: 1rem auto 0;
     padding: 0.5rem 1rem;
     border: none;
     border-radius: 5px;
-    background-color: #191970;
-    color: white;
     cursor: pointer;
+
+    &:hover {
+        background-color: #191970;
+        color: white;
+    }
+
+    &:active {
+        background-color: black;
+        color: white;
+    }
 `;
 
 export default function Background() {

@@ -4,29 +4,28 @@
 //This section is for the display of said API images on our website using component and react-hooks
 import {useEffect, useState} from "react"; //import hooks used
 import styled from "styled-components"; //import for styling
-import CharacterImage from "./characterImage.tsx"; //import for use of image
-import type {Character} from "./characterType.ts"; //import for data type
+import CharacterImage from "./CharacterImage.tsx"; //import for use of image
+import type {Character} from "./CharacterType.ts"; //import for data type
 //styling section
 //style character section
 const CharDiv = styled.div`
     display: flex; //for display moving
     background-color: #FDF5E6; //cream color
-    border: 3px dashed lightslategrey; //grey border
     text-align: center; //align everything in middle
     flex-direction: column; //vertically
     border-radius: 25px; //for curved angles
     align-items: center; //align to center
     justify-content: center; //center items
-    margin: 30% auto; //add spacing 
     width: fit-content; //for better more aesthetic fit- automatically fits content size so no extra space
 `
 //style words (font, color, etc)
 //did different section for organization
 const WordDiv = styled.div`
-    color: lightslategrey; //color
+    color: #A65D73; //color
     font-weight: bold; //make bold
-    font-size: calc(2px + 2vw); //custom font size (using calc like in lecture)
-    font-family: Papyrus, Copperplate, fantasy; //font type + backups if main not available
+    font-size: calc(2px + .6vw); //custom font size (using calc like in lecture)
+    font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif; //font type + backups if main not available
+    padding:20px;
 `
 
 //make component for displaying cats :)
