@@ -1,5 +1,6 @@
 // BACKGROUND GRID - Yvonne Liang
 
+import styled from "styled-components";
 import type { UnsplashPhoto } from "../../type";
 
 interface Props {
@@ -8,20 +9,37 @@ interface Props {
     onSelect: (photo: UnsplashPhoto) => void;
 }
 
+const PhotoGrid = styled.div`
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    width: 100%;
+`;
+
+const PhotoCard = styled.button`
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+`;
+
 //Display background images and allow users to select+display
 export default function BackgroundGrid({
                                            photos,
-                                           selectedImage,
                                            onSelect,
                                        }: Props) {
     return (
-        <div className="photo-grid">
+        <PhotoGrid>
             {photos.map((photo) => (
-                <button
+                <PhotoCard
                     key={photo.id}
-                    className={`photo-card ${
-                        selectedImage?.id === photo.id ? "selected" : ""
-                    }`}
                     onClick={() => onSelect(photo)}
                 >
                     <img
@@ -29,8 +47,8 @@ export default function BackgroundGrid({
                         alt={photo.description ?? "Pomodoro background"}
                         loading="lazy"
                     />
-                </button>
+                </PhotoCard>
             ))}
-        </div>
+        </PhotoGrid>
     );
 }
