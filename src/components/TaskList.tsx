@@ -50,6 +50,7 @@ const TaskItem = styled.div`
     text-align: left;
 `;
 
+
 export default function TaskList() {
     const [task, setTask] = useState(""); //Stores task input
     const [tasks, setTasks] = useState<string[]>([]); //Updates the list of tasks

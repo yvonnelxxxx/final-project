@@ -15,11 +15,10 @@ const BackgroundLayer = styled.div<{ image: string | null }>`
 
 const GalleryContainer = styled.div`
     max-width: 960px;
-
 `;
 
 const AtmosphereButton = styled.button`
-font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
+    font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
     color: #A65D73;
     display: block;
     margin: 1rem auto 0;
