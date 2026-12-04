@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styled from "styled-components";
-import type { UnsplashPhoto } from "../../type";
+import type { UnsplashPhoto } from "../type";
 import BackgroundGallery from "./BackgroundGallery";
 
 const BackgroundLayer = styled.div<{ image: string | null }>`

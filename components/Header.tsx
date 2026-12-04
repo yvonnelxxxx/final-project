@@ -1,6 +1,6 @@
 // Header Display Component -Lucca
 import styled from "styled-components";
-import Background from "./Background.tsx";
+import Background from "./Background";
 
 // Displays the Header and Background button inline on the topbar
 const HeaderBar = styled.header` 

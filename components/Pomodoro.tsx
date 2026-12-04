@@ -81,7 +81,7 @@ const DivTimer = styled.div`
 export default function Pomodoro(props: {changeImage: ()  => void; }){
     const [timeLeft, setTimeLeft] = useState(25 * 60); //initial time of 25 minutes in seconds
     const [mode, setMode] = useState("Work") //the state for when they switch between the 25 minutes and 5 minutes break
-    const intervalRef = useRef(null);
+    const intervalRef = useRef<number | null>(null);
     // useRef to keep the state of the interval intact until it is cleared; helps to store the value between renders
     // in plain js, the setInterval() function repeatedly calls a function at the specified time interval
 
@@ -110,7 +110,7 @@ export default function Pomodoro(props: {changeImage: ()  => void; }){
                 if(prevTimeLeft <= 1){ //<= 1 to ensure it stops at exactly 00:00
 
                     // the code below runs once the timer hits 0
-                    clearInterval(intervalRef.current)
+                    clearInterval(intervalRef.current ?? undefined)
                     intervalRef.current = null
                     return 0
                 }
@@ -119,12 +119,12 @@ export default function Pomodoro(props: {changeImage: ()  => void; }){
     }
 
     function stopTimer(){
-        clearInterval(intervalRef.current); //stop the interval with the specific interval id stores in intervalRef
+        clearInterval(intervalRef.current ?? undefined); //stop the interval with the specific interval id stores in intervalRef
         intervalRef.current = null; //to preset it back so when we start the timer, the if condition is bypass
     }
 
     //switching between modes
-    function changeMode(newMode){
+    function changeMode(newMode: string){
         stopTimer();
         setMode(newMode);
         if (newMode === "Work"){
@@ -137,7 +137,7 @@ export default function Pomodoro(props: {changeImage: ()  => void; }){
 
     //clearing the interval
     useEffect(() => {
-        return () => {clearInterval(intervalRef.current)};
+        return () => {clearInterval(intervalRef.current ?? undefined)};
     }, []);
 
 // Daria's added section for image changing - cat changes when timer ends
@@ -155,6 +155,7 @@ const changeImage = props.changeImage; useEffect(() => {
     return(
         <DivTimer>
             <h1>Pomodoro Timer</h1>
+            <p>{mode} mode</p>
             <StyledDarkBlue onClick={() => changeMode("Work")}>Work (25 min)</StyledDarkBlue>
             <StyledDarkBlue onClick={() => changeMode("Rest")}>Rest (5 min)</StyledDarkBlue>
             <StyledDiv>
@@ -168,4 +169,3 @@ const changeImage = props.changeImage; useEffect(() => {
         </DivTimer>
     )
 }
-
