@@ -1,4 +1,4 @@
-
+// TYPES - Yvonne Liang
 export interface UnsplashPhoto {
     id: string;
     image: string;

@@ -1,7 +1,7 @@
 // BACKGROUND GALLERY - Yvonne Liang
 import { useEffect, useState } from "react";
-import type { UnsplashPhoto, UnsplashSearchResponse } from "../../type";
-import { toPhoto } from "../../type";
+import type { UnsplashPhoto, UnsplashSearchResponse } from "../type";
+import { toPhoto } from "../type";
 import styled from "styled-components";
 import BackgroundThemes from "./BackgroundThemes";
 import { THEMES } from "./ThemeOptions";
