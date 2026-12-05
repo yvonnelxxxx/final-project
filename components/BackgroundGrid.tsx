@@ -1,7 +1,7 @@
 // BACKGROUND GRID - Yvonne Liang
 
 import styled from "styled-components";
-import type { UnsplashPhoto } from "../../type";
+import type { UnsplashPhoto } from "../type";
 
 interface Props {
     photos: UnsplashPhoto[];
@@ -25,7 +25,7 @@ const PhotoCard = styled.button`
     img {
         display: block;
         width: 100%;
-        height: 100%;
+        aspect-ratio: 16 / 9;
         object-fit: cover;
     }
 `;
