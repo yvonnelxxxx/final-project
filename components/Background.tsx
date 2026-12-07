@@ -7,9 +7,9 @@ const BackgroundLayer = styled.div<{ image: string | null }>`
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: ${({ image }) =>
-        image
-            ? `linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(${image}) center/cover no-repeat`
+    background: ${({ $image }) =>
+        $image
+            ? `linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(${$image}) center/cover no-repeat`
             : "linear-gradient(135deg, #f5f7fa, #c3cfe2)"};
 `;
 
@@ -46,7 +46,7 @@ export default function Background() {
 
     return (
         <>
-            <BackgroundLayer image={selectedImage?.image ?? null} aria-hidden="true" />
+            <BackgroundLayer $image={selectedImage?.image ?? null} aria-hidden="true" />
             <GalleryContainer>
                 {isGalleryOpen ? (
                     <BackgroundGallery
