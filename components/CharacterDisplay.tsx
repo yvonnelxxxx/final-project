@@ -2,6 +2,8 @@
 //about this section : API is from Dicebear.com. Website has a cat API where cats are
 //already animated and slightly move when displayed
 //This section is for the display of said API images on our website using component and react-hooks
+//Emoji Website Reference: got cat, heart and coffee emojis in "return" section from this website: https://emojicombos.com/wings
+//to make it cuter :)
 import {useEffect, useState} from "react"; //import hooks used
 import styled from "styled-components"; //import for styling
 import CharacterImage from "./CharacterImage.tsx"; //import for use of image
@@ -19,7 +21,7 @@ const CharDiv = styled.div`
     width: fit-content; //for better more aesthetic fit- automatically fits content size so no extra space
 `
 //style words (font, color, etc)
-//did different section for organization
+//did different section from regular styling for organization
 const WordDiv = styled.div`
     color: #A65D73; //color
     font-weight: bold; //make bold
@@ -27,7 +29,6 @@ const WordDiv = styled.div`
     font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif; //font type + backups if main not available
     padding:20px;
 `
-
 //make component for displaying cats :)
 export default function CharacterDisplay(props: {images: number}) {
     //use useState to store character information
@@ -43,11 +44,13 @@ export default function CharacterDisplay(props: {images: number}) {
             setCharacter({image: res.url}); //update character state by updating and storing image URL from website
         }
         fetchImages() //fetch image function call
-            //section for console success confirmation/ error
+            //section for console success confirmation/ error (added just in case for developer purposes if we ever need to check if API is fetching)
             .then (() => console.log ("Data fetched successfully from API.")) //if successful
             .catch((e: Error) => console.log ("Data fetched failed from API." + e)); //if error occurred
     }, [props.images]);
 //return section (what is seen by user) - add cat image in middle and cute labels for above and below cat
+    //All emojis used are from : https://emojicombos.com/wings
+    //Typed in words like "coffee cup", "cute cat" and "heart" to find emojis
     return (
         <CharDiv>
             <WordDiv>
