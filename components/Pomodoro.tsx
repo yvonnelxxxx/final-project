@@ -81,7 +81,7 @@ const DivTimer = styled.div`
 export default function Pomodoro(props: {changeImage: ()  => void; }){
     const [timeLeft, setTimeLeft] = useState(25 * 60); //initial time of 25 minutes in seconds
     const [mode, setMode] = useState("Work") //the state for when they switch between the 25 minutes and 5 minutes break
-    const intervalRef = useRef<number | null>(null);
+    const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     // useRef to keep the state of the interval intact until it is cleared; helps to store the value between renders
     // in plain js, the setInterval() function repeatedly calls a function at the specified time interval
 
