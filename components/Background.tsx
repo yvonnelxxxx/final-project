@@ -3,7 +3,7 @@ import styled from "styled-components";
 import type { UnsplashPhoto } from "../type";
 import BackgroundGallery from "./BackgroundGallery";
 
-const BackgroundLayer = styled.div<{ image: string | null }>`
+const BackgroundLayer = styled.div<{ $image: string | null }>`
     position: fixed;
     inset: 0;
     z-index: -1;

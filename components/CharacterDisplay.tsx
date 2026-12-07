@@ -6,7 +6,7 @@
 //to make it cuter :)
 import {useEffect, useState} from "react"; //import hooks used
 import styled from "styled-components"; //import for styling
-import CharacterImage from "./CharacterImage.tsx"; //import for use of image
+import CharacterImage from "./CharacterImage"; //import for use of image
 import type {Character} from "./CharacterType.ts"; //import for data type
 //styling section
 //style character section
