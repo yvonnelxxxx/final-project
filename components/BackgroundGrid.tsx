@@ -3,12 +3,17 @@
 import styled from "styled-components";
 import type { UnsplashPhoto } from "../type";
 
+// Defines the props passed into the BackgroundGrid component
 interface Props {
+    // Array of background photos retrieved from the API
     photos: UnsplashPhoto[];
+    // The background image currently selected by the user
     selectedImage: UnsplashPhoto | null;
+    // Callback function: passes the clicked photo back to the parent component
     onSelect: (photo: UnsplashPhoto) => void;
 }
 
+// Responsive grid layout for displaying background photos
 const PhotoGrid = styled.div`
     display: grid;
     grid-template-columns: repeat(8, 1fr);
@@ -16,6 +21,7 @@ const PhotoGrid = styled.div`
     width: 100%;
 `;
 
+// Styles each photo as a clickable button
 const PhotoCard = styled.button`
     display: block;
     padding: 0;

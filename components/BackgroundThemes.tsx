@@ -2,11 +2,13 @@
 import { THEMES } from "./ThemeOptions";
 import styled from "styled-components";
 
+// Defines the props passed into the BackgroundThemes component
 interface Props {
+    // Stores the currently selected theme
     theme: string;
     onThemeChange: (query: string) => void;
 }
-
+// Styles the theme selection buttons
 const StyledButton = styled.button`
     font-family: 'DynaPuff', 'Comic Sans MS', cursive, sans-serif;
     color: #A65D73;
